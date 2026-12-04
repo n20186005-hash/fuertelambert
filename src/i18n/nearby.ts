@@ -1,18 +1,20 @@
+import { regionalStops } from './regional-stops';
 import { cemeteryCopy, cemeteryLanguages, cemeteryPath } from './cemetery';
 
 export const nearbyLanguages = cemeteryLanguages;
 export type NearbyLanguage = (typeof nearbyLanguages)[number];
 export type NearbyCopy = (typeof cemeteryCopy)[NearbyLanguage];
 
-type LocalizedPlaceCopy = Pick<NearbyCopy, 'name' | 'description' | 'tagline' | 'management' | 'access' | 'transport' | 'history' | 'route' | 'photo' | 'faq'>;
+export type LocalizedPlaceCopy = Pick<NearbyCopy, 'name' | 'description' | 'tagline' | 'management' | 'access' | 'transport' | 'history' | 'route' | 'photo' | 'faq'>;
 
 export interface NearbyPlace {
   slug: string;
   name: string;
   street: string;
+  city?: string;
   area: string;
   photo: { url: string; page: string; credit: string; license?: string; licenseUrl?: string; width?: number; height?: number };
-  reviews: { rating: string; url: string };
+  reviews?: { rating: string; url: string };
   sources: [string, string][];
 }
 
@@ -478,13 +480,16 @@ export function nearbyHeading(lang: NearbyLanguage) {
   return { es: 'Qué visitar cerca', en: 'Nearby attractions', zh: '周边游览' }[lang];
 }
 
+export const nearbyGuides = [...churchToCross, ...regionalStops];
+
 export function nearbyStops(lang: NearbyLanguage) {
-  const stops = churchToCross.map((place) => ({
+  const stops = nearbyGuides.map((place) => ({
     slug: place.slug,
+    city: place.city ?? 'Coquimbo',
     name: place.copy[lang].name,
     tagline: place.copy[lang].tagline,
   }));
   const { name, tagline } = cemeteryCopy[lang];
-  stops.splice(1, 0, { slug: cemetery.slug, name, tagline });
+  stops.splice(1, 0, { slug: cemetery.slug, name, tagline, city: 'Coquimbo' });
   return stops;
 }

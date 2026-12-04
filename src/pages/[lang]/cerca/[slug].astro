@@ -1,10 +1,10 @@
 ---
 import NearbyGuide from '../../../components/NearbyGuide.astro';
 import { cemeteryCopy } from '../../../i18n/cemetery';
-import { churchToCross, nearbyLanguages } from '../../../i18n/nearby';
+import { nearbyGuides, nearbyLanguages } from '../../../i18n/nearby';
 
 export function getStaticPaths() {
-  return nearbyLanguages.flatMap((lang) => churchToCross.map(({ copy, ...place }) => ({
+  return nearbyLanguages.flatMap((lang) => nearbyGuides.map(({ copy, ...place }) => ({
     params: { lang, slug: place.slug },
     props: { lang, place, copy: { ...cemeteryCopy[lang], ...copy[lang] } },
   })));
