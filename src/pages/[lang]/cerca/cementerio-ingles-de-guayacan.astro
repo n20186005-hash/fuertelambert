@@ -1,0 +1,120 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { cemeteryCopy, cemeteryLanguages, cemeteryPath } from '../../../i18n/cemetery';
+
+export function getStaticPaths() {
+  return cemeteryLanguages.map((lang) => ({ params: { lang }, props: { copy: cemeteryCopy[lang] } }));
+}
+
+const { lang } = Astro.params;
+const { copy } = Astro.props;
+const address = 'Errázuriz 918, Guayacán, Coquimbo, Chile';
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent('Cementerio Inglés de Guayacán, ' + address);
+const photo = 'https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Cementerio_Ingl%C3%A9s_de_Coquimbo.jpg/500px-Cementerio_Ingl%C3%A9s_de_Coquimbo.jpg';
+const photoPage = 'https://commons.wikimedia.org/wiki/File:Cementerio_Ingl%C3%A9s_de_Coquimbo.jpg';
+const reviews = 'https://www.tripadvisor.com.mx/Attraction_Review-g303669-d10088907-Reviews-Cementerio_Ingles-Coquimbo_Coquimbo_Region.html';
+const ratingDate = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : lang === 'es' ? 'es-CL' : 'en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date('2026-12-04T00:00:00Z'));
+const nearbyLabel = lang === 'zh' ? '周边游览' : lang === 'en' ? 'Nearby attractions' : 'Qué visitar cerca';
+const entity = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  '@id': `https://fuertelambert.com/${lang}/${cemeteryPath}#place`,
+  name: copy.name,
+  description: copy.description,
+  image: photo,
+  hasMap: map,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: 'Errázuriz 918',
+    addressLocality: 'Coquimbo',
+    addressRegion: 'Región de Coquimbo',
+    addressCountry: 'CL',
+  },
+};
+---
+
+<BaseLayout title={copy.name} description={copy.description} path={cemeteryPath} routeLanguages={cemeteryLanguages} place={{ name: copy.name, image: photo }}>
+  <article class="section-padding">
+    <div class="max-w-4xl mx-auto px-4 space-y-10">
+      <header class="grid gap-6 sm:grid-cols-2 sm:items-center">
+        <div>
+          <a href={`/${lang}#nearby`} style="color: var(--accent);">{nearbyLabel}</a>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">{copy.name}</h1>
+          <p class="text-lg mb-4">{copy.tagline}</p>
+          <p class="font-semibold mb-3"><a href={reviews}>4.5/5 (11) · Tripadvisor</a> · <time datetime="2026-12-04">{ratingDate}</time></p>
+          <a href={map} class="underline" style="color: var(--accent);">{copy.map}</a>
+        </div>
+        <figure>
+          <img class="w-full max-h-96 object-contain rounded-2xl" src={photo} alt={copy.name} width="500" height="667" decoding="async" />
+          <figcaption class="text-sm mt-2">
+            <a href={photoPage}>Primoya · Wikimedia Commons</a> ·
+            <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>
+          </figcaption>
+        </figure>
+      </header>
+
+      <section class="rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
+        <h2 class="font-display text-2xl font-semibold mb-2">{copy.managementTitle}</h2>
+        <p>{copy.management}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.facts}</h2>
+        <dl class="grid gap-4 sm:grid-cols-2">
+          <div><dt class="font-semibold">{copy.addressLabel}</dt><dd>{address}</dd></div>
+          <div><dt class="font-semibold">{copy.accessLabel}</dt><dd>{copy.access}</dd></div>
+        </dl>
+      </section>
+
+      {[
+        [copy.transportTitle, copy.transport],
+        [copy.historyTitle, copy.history],
+      ].map(([title, content]) => (
+        <section>
+          <h2 class="font-display text-2xl font-semibold mb-3">{title}</h2>
+          <p>{content}</p>
+        </section>
+      ))}
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.routeTitle}</h2>
+        <ol class="list-decimal ps-6 space-y-2">
+          {copy.route.map((step) => <li>{step}</li>)}
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.photoTitle}</h2>
+        <p>{copy.photo}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.reviewsTitle}</h2>
+        <a href={reviews} class="underline" style="color: var(--accent);">{copy.reviewsLink}</a>
+        <p class="mt-2"><a href={map} class="underline" style="color: var(--accent);">{copy.map}</a></p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.faqTitle}</h2>
+        <div class="space-y-2">
+          {copy.faq.map(([question, answer]) => (
+            <details class="rounded-xl border p-4" style="border-color: var(--border-color);">
+              <summary class="font-semibold cursor-pointer">{question}</summary>
+              <p class="mt-2">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.sources}</h2>
+        <ul class="space-y-2 underline" style="color: var(--accent);">
+          <li><a href="https://delfaroalpuerto.cl/2021/09/20/cementerio-ingles/">Del Faro al Puerto</a></li>
+          <li><a href="https://www.crematorioguayacan.cl/">Crematorio Guayacán</a></li>
+          <li><a href={photoPage}>Wikimedia Commons</a></li>
+        </ul>
+      </section>
+    </div>
+  </article>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(entity)}></script>
+</BaseLayout>

@@ -7,6 +7,8 @@ import { ogLocale, attraction } from '../config';
 
 interface Props {
   title: string;
+  routeLanguages?: readonly string[];
+  place?: { name: string; image: string };
   description: string;
   path?: string;
   /** Optional above-the-fold image (WebP) to preload on pages with a hero. */
@@ -15,15 +17,15 @@ interface Props {
   noIndex?: boolean;
 }
 
-const { title, description, path = '', heroImage, noIndex = false } = Astro.props;
+const { title, description, path = '', heroImage, noIndex = false, routeLanguages, place } = Astro.props;
 const lang = getLangFromUrl(Astro.url);
 const htmlLang = htmlLangAttr(lang);
 const alts = buildAlternates(path);
 // hreflang uses regional tags where it improves targeting (es-CL for Chile).
 const hreflangCodes: Record<string, string> = { es: 'es-CL', en: 'en', zh: 'zh', arn: 'arn' };
 const canonical = alts[lang] ?? alts.es;
-const ogImage = `${attraction.baseUrl}${attraction.ogImage}`;
-const ogImageAlt = `${attraction.fullName} in ${attraction.city}, ${attraction.country}`;
+const ogImage = place?.image ?? `${attraction.baseUrl}${attraction.ogImage}`;
+const ogImageAlt = place?.name ?? `${attraction.fullName} in ${attraction.city}, ${attraction.country}`;
 
 // --- Structured data: tourist attraction entity binding ---
 const touristAttraction = {
@@ -94,7 +96,7 @@ const website = {
     <link rel="alternate" hreflang={hreflangCodes.es} href={alts.es} />
     <link rel="alternate" hreflang={hreflangCodes.en} href={alts.en} />
     <link rel="alternate" hreflang={hreflangCodes.zh} href={alts.zh} />
-    <link rel="alternate" hreflang={hreflangCodes.arn} href={alts.arn} />
+    {(!routeLanguages || routeLanguages.includes("arn")) && <link rel="alternate" hreflang={hreflangCodes.arn} href={alts.arn} />}
     <link rel="alternate" hreflang="x-default" href={alts.xDefault} />
 
     <!-- Performance hints -->
@@ -118,8 +120,10 @@ const website = {
     <!-- Geo / NAP entity signals -->
     <meta name="geo.region" content="CL-CO" />
     <meta name="geo.placename" content={`${attraction.city}, ${attraction.state}, ${attraction.country}`} />
+    {!place && <>
     <meta name="geo.position" content={`${attraction.latitude};${attraction.longitude}`} />
     <meta name="ICBM" content={`${attraction.latitude}, ${attraction.longitude}`} />
+    </>}
 
     <!-- Open Graph / social -->
     <meta property="og:title" content={title} />
@@ -130,9 +134,11 @@ const website = {
     <meta property="og:site_name" content={attraction.fullName} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:alt" content={ogImageAlt} />
+    {!place && <>
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta property="og:image:type" content="image/jpeg" />
+    </>}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
@@ -147,7 +153,7 @@ const website = {
     <script is:inline set:html={`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${attraction.ga4Id}');`}></script>
 
     <!-- Structured data (JSON-LD) -->
-    <script type="application/ld+json" is:inline set:html={JSON.stringify(touristAttraction)}></script>
+    {!place && <script type="application/ld+json" is:inline set:html={JSON.stringify(touristAttraction)}></script>}
     <script type="application/ld+json" is:inline set:html={JSON.stringify(website)}></script>
 
     <script is:inline>
@@ -164,7 +170,7 @@ const website = {
     <slot name="head" />
   </head>
   <body class="min-h-screen">
-    <Header />
+    <Header routeLanguages={routeLanguages} />
     <main>
       <slot />
     </main>

@@ -1,4 +1,5 @@
 ---
+import { cemeteryPath, cemeteryCopy } from '../../i18n/cemetery';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
@@ -23,7 +24,9 @@ export function getStaticPaths() {
   return languagesList.map((lang) => ({ params: { lang } }));
 }
 
-const { messages } = getI18n(Astro.url);
+const { lang, messages } = getI18n(Astro.url);
+const nearby = lang === 'es' || lang === 'en' || lang === 'zh' ? cemeteryCopy[lang] : undefined;
+const nearbyHeading = lang === 'zh' ? '周边游览' : lang === 'en' ? 'Nearby attractions' : 'Qué visitar cerca';
 ---
 
 <BaseLayout
@@ -46,6 +49,17 @@ const { messages } = getI18n(Astro.url);
   <Gallery />
   <Reviews />
   <MapEmbed />
+  {nearby && (
+    <section id="nearby" class="section-padding" style="background: var(--bg-secondary);">
+      <div class="max-w-4xl mx-auto px-4">
+        <h2 class="font-display text-3xl font-semibold mb-5">{nearbyHeading}</h2>
+        <a href={`/${lang}/${cemeteryPath}`} class="block rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
+          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--accent);">{nearby.name}</h3>
+          <p>{nearby.tagline}</p>
+        </a>
+      </div>
+    </section>
+  )}
   <SourcesSection />
   <FAQ />
 </BaseLayout>
