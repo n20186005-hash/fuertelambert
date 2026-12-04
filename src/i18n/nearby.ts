@@ -5,7 +5,7 @@ export const nearbyLanguages = cemeteryLanguages;
 export type NearbyLanguage = (typeof nearbyLanguages)[number];
 export type NearbyCopy = (typeof cemeteryCopy)[NearbyLanguage];
 
-export type LocalizedPlaceCopy = Pick<NearbyCopy, 'name' | 'description' | 'tagline' | 'management' | 'access' | 'transport' | 'history' | 'route' | 'photo' | 'faq'>;
+export type LocalizedPlaceCopy = Pick<NearbyCopy, 'name' | 'description' | 'tagline' | 'management' | 'access' | 'transport' | 'history' | 'route' | 'photo' | 'faq'> & Partial<Pick<NearbyCopy, 'managementTitle'>>;
 
 export interface NearbyPlace {
   slug: string;
