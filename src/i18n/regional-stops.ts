@@ -68,8 +68,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Barrio Inglés",
-        "description": "Barrio Inglés · Coquimbo. Port houses with timber balconies mark the historic stretch around Plaza Vicuña Mackenna.",
+        "name": "Coquimbo’s English Quarter",
+        "description": "Coquimbo’s English Quarter · Coquimbo. Port houses with timber balconies mark the historic stretch around Plaza Vicuña Mackenna.",
         "tagline": "Port houses with timber balconies mark the historic stretch around Plaza Vicuña Mackenna.",
         "managementTitle": "Management and visitor information",
         "management": "Conservation of the English Quarter façades is part of Coquimbo’s heritage programme. Individual venues have their own operators.",
@@ -230,8 +230,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Iglesia San Pedro de Coquimbo",
-        "description": "Iglesia San Pedro de Coquimbo · Coquimbo. The church faces the civic square in the port city.",
+        "name": "San Pedro Church, Coquimbo",
+        "description": "San Pedro Church, Coquimbo · Coquimbo. The church faces the civic square in the port city.",
         "tagline": "The church faces the civic square in the port city.",
         "managementTitle": "Management and visitor information",
         "management": "The church serves the San Pedro parish in the Coquimbo vicariate.",
@@ -382,8 +382,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "La Pampilla",
-        "description": "La Pampilla · Coquimbo. The open grounds are associated with Coquimbo’s Fiestas Patrias celebrations.",
+        "name": "La Pampilla Festival Grounds",
+        "description": "La Pampilla Festival Grounds · Coquimbo. The open grounds are associated with Coquimbo’s Fiestas Patrias celebrations.",
         "tagline": "The open grounds are associated with Coquimbo’s Fiestas Patrias celebrations.",
         "managementTitle": "Management and visitor information",
         "management": "The Municipality of Coquimbo coordinates the festival grounds with the Regional Presidential Delegation during La Pampilla.",
@@ -534,8 +534,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Centro Cultural Islámico Mohammed VI",
-        "description": "Centro Cultural Islámico Mohammed VI · Coquimbo. The minaret rises above Cerro Dominante, and the cultural centre introduces Moroccan architectural traditions.",
+        "name": "Mohammed VI Islamic Cultural Centre",
+        "description": "Mohammed VI Islamic Cultural Centre · Coquimbo. The minaret rises above Cerro Dominante, and the cultural centre introduces Moroccan architectural traditions.",
         "tagline": "The minaret rises above Cerro Dominante, and the cultural centre introduces Moroccan architectural traditions.",
         "managementTitle": "Management and visitor information",
         "management": "The Mohammed VI Centre provides visitor information for its cultural and religious complex.",
@@ -686,8 +686,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Playa La Herradura",
-        "description": "Playa La Herradura · Coquimbo. The arc of the bay puts the beach and the Guayacán waterfront in the same view.",
+        "name": "La Herradura Beach",
+        "description": "La Herradura Beach · Coquimbo. The arc of the bay puts the beach and the Guayacán waterfront in the same view.",
         "tagline": "The arc of the bay puts the beach and the Guayacán waterfront in the same view.",
         "managementTitle": "Management and visitor information",
         "management": "The Coquimbo Harbour Master publishes swimming conditions for this stretch of coast.",
@@ -838,8 +838,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Playa Peñuelas",
-        "description": "Playa Peñuelas · Coquimbo. Peñuelas is on the developed coastal strip between the two cities.",
+        "name": "Peñuelas Beach",
+        "description": "Peñuelas Beach · Coquimbo. Peñuelas is on the developed coastal strip between the two cities.",
         "tagline": "Peñuelas is on the developed coastal strip between the two cities.",
         "managementTitle": "Management and visitor information",
         "management": "The Coquimbo Harbour Master publishes swimming conditions for this stretch of coast.",
@@ -990,8 +990,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Playa Totoralillo",
-        "description": "Playa Totoralillo · Coquimbo. Two sandy shores meet at a narrow peninsula south of town.",
+        "name": "Totoralillo Beach",
+        "description": "Totoralillo Beach · Coquimbo. Two sandy shores meet at a narrow peninsula south of town.",
         "tagline": "Two sandy shores meet at a narrow peninsula south of town.",
         "managementTitle": "Management and visitor information",
         "management": "The Coquimbo Harbour Master publishes swimming conditions for this stretch of coast.",
@@ -1142,8 +1142,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Playa Blanca de Tongoy",
-        "description": "Playa Blanca de Tongoy · Coquimbo. The pale sand lies on the coast between Guanaqueros and Tongoy.",
+        "name": "Tongoy’s Playa Blanca",
+        "description": "Tongoy’s Playa Blanca · Coquimbo. The pale sand lies on the coast between Guanaqueros and Tongoy.",
         "tagline": "The pale sand lies on the coast between Guanaqueros and Tongoy.",
         "managementTitle": "Management and visitor information",
         "management": "The Tongoy Harbour Master publishes beach swimming designations. Local operators manage their own premises.",
@@ -1294,8 +1294,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Playa Guanaqueros",
-        "description": "Playa Guanaqueros · Coquimbo. The town’s beach opens onto the bay beside its fishing settlement.",
+        "name": "Guanaqueros Beach",
+        "description": "Guanaqueros Beach · Coquimbo. The town’s beach opens onto the bay beside its fishing settlement.",
         "tagline": "The town’s beach opens onto the bay beside its fishing settlement.",
         "managementTitle": "Management and visitor information",
         "management": "The Tongoy Harbour Master publishes beach swimming designations. Local operators manage their own premises.",
@@ -1446,8 +1446,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Faro Monumental de La Serena",
-        "description": "Faro Monumental de La Serena · La Serena. The neo-colonial tower stands where the city’s long avenue reaches the ocean.",
+        "name": "La Serena Monumental Lighthouse",
+        "description": "La Serena Monumental Lighthouse · La Serena. The neo-colonial tower stands where the city’s long avenue reaches the ocean.",
         "tagline": "The neo-colonial tower stands where the city’s long avenue reaches the ocean.",
         "managementTitle": "Management and visitor information",
         "management": "The Municipality of La Serena holds the concession for the Monumental Lighthouse site and coordinates its upkeep.",
@@ -1598,8 +1598,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Jardín Japonés Kokoro No Niwa",
-        "description": "Jardín Japonés Kokoro No Niwa · La Serena. Water, low bridges and carefully composed planting shape a circuit set apart from downtown traffic.",
+        "name": "Kokoro No Niwa Japanese Garden",
+        "description": "Kokoro No Niwa Japanese Garden · La Serena. Water, low bridges and carefully composed planting shape a circuit set apart from downtown traffic.",
         "tagline": "Water, low bridges and carefully composed planting shape a circuit set apart from downtown traffic.",
         "managementTitle": "Management and visitor information",
         "management": "Compañía Minera del Pacífico manages the Kokoro No Niwa Japanese Garden.",
@@ -1750,8 +1750,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "La Recova",
-        "description": "La Recova · La Serena. La Recova brings together crafts and regional products under one roof.",
+        "name": "La Recova Market",
+        "description": "La Recova Market · La Serena. La Recova brings together crafts and regional products under one roof.",
         "tagline": "La Recova brings together crafts and regional products under one roof.",
         "managementTitle": "Management and visitor information",
         "management": "Stallholders run their own businesses and help develop the market with municipal support.",
@@ -1898,8 +1898,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Museo Arqueológico de La Serena",
-        "description": "Museo Arqueológico de La Serena · La Serena. The stone Baroque portal came from a colonial house and now frames the museum’s entrance.",
+        "name": "La Serena Archaeological Museum",
+        "description": "La Serena Archaeological Museum · La Serena. The stone Baroque portal came from a colonial house and now frames the museum’s entrance.",
         "tagline": "The stone Baroque portal came from a colonial house and now frames the museum’s entrance.",
         "managementTitle": "Management and visitor information",
         "management": "The museum is part of Chile’s National Cultural Heritage Service network.",
@@ -2046,8 +2046,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Iglesia de Santo Domingo de La Serena",
-        "description": "Iglesia de Santo Domingo de La Serena · La Serena. The stone church and bell tower make a distinct landmark west of the main square.",
+        "name": "Santo Domingo Church, La Serena",
+        "description": "Santo Domingo Church, La Serena · La Serena. The stone church and bell tower make a distinct landmark west of the main square.",
         "tagline": "The stone church and bell tower make a distinct landmark west of the main square.",
         "managementTitle": "Management and visitor information",
         "management": "Use the site notices and La Serena visitor information for access arrangements.",
@@ -2194,8 +2194,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Parque Pedro de Valdivia",
-        "description": "Parque Pedro de Valdivia · La Serena. The park is a green pause near the western edge of central La Serena.",
+        "name": "Pedro de Valdivia Park",
+        "description": "Pedro de Valdivia Park · La Serena. The park is a green pause near the western edge of central La Serena.",
         "tagline": "The park is a green pause near the western edge of central La Serena.",
         "managementTitle": "Management and visitor information",
         "management": "Use the site notices and La Serena visitor information for access arrangements.",
@@ -2346,8 +2346,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Catedral de La Serena",
-        "description": "Catedral de La Serena · La Serena. The cathedral anchors the corner of the civic square with a stone frontage and a single tower.",
+        "name": "La Serena Cathedral",
+        "description": "La Serena Cathedral · La Serena. The cathedral anchors the corner of the civic square with a stone frontage and a single tower.",
         "tagline": "The cathedral anchors the corner of the civic square with a stone frontage and a single tower.",
         "managementTitle": "Management and visitor information",
         "management": "The cathedral is the seat of the Archdiocese of La Serena.",
@@ -2498,8 +2498,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Plaza de Armas de La Serena",
-        "description": "Plaza de Armas de La Serena · La Serena. The square brings together shaded paths, a central fountain and the city’s civic buildings.",
+        "name": "La Serena Main Square",
+        "description": "La Serena Main Square · La Serena. The square brings together shaded paths, a central fountain and the city’s civic buildings.",
         "tagline": "The square brings together shaded paths, a central fountain and the city’s civic buildings.",
         "managementTitle": "Management and visitor information",
         "management": "The Municipality of La Serena regulates use of Plaza de Armas, a public square in the historic centre.",
@@ -2659,8 +2659,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Estadio Francisco Sánchez Rumoroso",
-        "description": "Estadio Francisco Sánchez Rumoroso · Coquimbo. Coquimbo’s football stadium is a different port-city outing from the historical waterfront walk.",
+        "name": "Francisco Sánchez Rumoroso Stadium",
+        "description": "Francisco Sánchez Rumoroso Stadium · Coquimbo. Coquimbo’s football stadium is a different port-city outing from the historical waterfront walk.",
         "tagline": "Coquimbo’s football stadium is a different port-city outing from the historical waterfront walk.",
         "managementTitle": "Management and visitor information",
         "management": "The Municipality of Coquimbo commissions stadium maintenance. Match organisers publish ticket and gate arrangements.",
@@ -2812,8 +2812,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Avenida Francisco de Aguirre",
-        "description": "Avenida Francisco de Aguirre · La Serena. The avenue leads from the city towards the ocean past palms and public sculpture.",
+        "name": "Francisco de Aguirre Avenue",
+        "description": "Francisco de Aguirre Avenue · La Serena. The avenue leads from the city towards the ocean past palms and public sculpture.",
         "tagline": "The avenue leads from the city towards the ocean past palms and public sculpture.",
         "managementTitle": "Management and visitor information",
         "management": "The Municipality of La Serena helps maintain the public promenade on Avenida Francisco de Aguirre.",
@@ -2964,8 +2964,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Iglesia de San Francisco de La Serena",
-        "description": "Iglesia de San Francisco de La Serena · La Serena. The Franciscan church’s thick masonry is one of the distinctive features of the historic streetscape.",
+        "name": "San Francisco Church, La Serena",
+        "description": "San Francisco Church, La Serena · La Serena. The Franciscan church’s thick masonry is one of the distinctive features of the historic streetscape.",
         "tagline": "The Franciscan church’s thick masonry is one of the distinctive features of the historic streetscape.",
         "managementTitle": "Management and visitor information",
         "management": "The church belongs to San Francisco parish in the La Serena vicariate.",
@@ -3116,8 +3116,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Iglesia de San Agustín de La Serena",
-        "description": "Iglesia de San Agustín de La Serena · La Serena. San Agustín stands beside the market block and offers a close view of the historic street corner.",
+        "name": "San Agustín Church, La Serena",
+        "description": "San Agustín Church, La Serena · La Serena. San Agustín stands beside the market block and offers a close view of the historic street corner.",
         "tagline": "San Agustín stands beside the market block and offers a close view of the historic street corner.",
         "managementTitle": "Management and visitor information",
         "management": "The La Serena vicariate holds pastoral activities at San Agustín.",
@@ -3264,8 +3264,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Centro Cultural Santa Inés",
-        "description": "Centro Cultural Santa Inés · La Serena. The former Santa Inés church now houses a municipal cultural space.",
+        "name": "Santa Inés Cultural Centre",
+        "description": "Santa Inés Cultural Centre · La Serena. The former Santa Inés church now houses a municipal cultural space.",
         "tagline": "The former Santa Inés church now houses a municipal cultural space.",
         "managementTitle": "Management and visitor information",
         "management": "The Municipality of La Serena runs the centre.",
@@ -3726,8 +3726,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Iglesia de La Merced de La Serena",
-        "description": "Iglesia de La Merced de La Serena · La Serena. The Mercedarian church stands on a busy corner within the historic centre.",
+        "name": "La Merced Church, La Serena",
+        "description": "La Merced Church, La Serena · La Serena. The Mercedarian church stands on a busy corner within the historic centre.",
         "tagline": "The Mercedarian church stands on a busy corner within the historic centre.",
         "managementTitle": "Management and visitor information",
         "management": "The church belongs to El Sagrario–La Merced parish in the Archdiocese of La Serena.",
@@ -3872,8 +3872,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Domo Cultura Las Ánimas",
-        "description": "Domo Cultura Las Ánimas · Coquimbo. The dome interprets archaeological finds uncovered beneath Coquimbo’s civic square in 1981.",
+        "name": "Las Ánimas Cultural Dome",
+        "description": "Las Ánimas Cultural Dome · Coquimbo. The dome interprets archaeological finds uncovered beneath Coquimbo’s civic square in 1981.",
         "tagline": "The dome interprets archaeological finds uncovered beneath Coquimbo’s civic square in 1981.",
         "managementTitle": "Management and visitor information",
         "management": "Check the site’s programme with Coquimbo’s municipal culture team.",
@@ -4022,8 +4022,8 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
         ]
       },
       "en": {
-        "name": "Playa Morrillos",
-        "description": "Playa Morrillos · Coquimbo. Morrillos is a long sandy stretch along the coast south of Coquimbo.",
+        "name": "Morrillos Beach",
+        "description": "Morrillos Beach · Coquimbo. Morrillos is a long sandy stretch along the coast south of Coquimbo.",
         "tagline": "Morrillos is a long sandy stretch along the coast south of Coquimbo.",
         "managementTitle": "Management and visitor information",
         "management": "The Tongoy Harbour Master publishes beach swimming designations. Local operators manage their own premises.",

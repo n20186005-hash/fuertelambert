@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import { visitorInformation } from '../i18n/nearby-visit';
 import { nearbyHeading, nearbyLanguages, nearbyStops, type NearbyCopy, type NearbyLanguage, type NearbyPlace } from '../i18n/nearby';
 
 interface Props {
@@ -10,6 +11,12 @@ interface Props {
 
 const { lang, copy, place } = Astro.props;
 const { photo, reviews, street, city = 'Coquimbo' } = place;
+const visit = visitorInformation(place.slug, lang);
+const labels = {
+  es: { intro: 'Explora el lugar', tips: 'Consejos de visita', highlights: 'En qué fijarte', type: 'Tipo de atractivo', locality: 'Localidad', hours: 'Horario', price: 'Entrada y tarifas', rules: 'Antes de entrar', stay: 'Dónde alojarse', where: '¿Desde dónde conviene planificar el recorrido?', tickets: '¿Cómo organizo el presupuesto de la visita?' },
+  en: { intro: 'Explore the site', tips: 'Visit tips', highlights: 'What to look for', type: 'Attraction type', locality: 'Locality', hours: 'Opening hours', price: 'Admission and fees', rules: 'Before you enter', stay: 'Where to stay', where: 'Where should I base myself for this visit?', tickets: 'How should I budget for the visit?' },
+  zh: { intro: '探索景点', tips: '游览建议', highlights: '现场看点', type: '景点类型', locality: '所在地', hours: '开放时间', price: '门票与费用', rules: '游览须知', stay: '住宿建议', where: '住在哪里方便安排这次游览？', tickets: '这站的参观费用怎么安排？' },
+}[lang];
 const path = `cerca/${place.slug}`;
 const address = [street, place.area, city, 'Chile'].filter(Boolean).join(', ');
 const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.mapQuery ?? `${place.name}, ${address}`);
@@ -47,6 +54,7 @@ const entity = {
           <h1 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">{copy.name}</h1>
           <p class="text-lg mb-4">{copy.tagline}</p>
           {reviews && <p class="font-semibold mb-3"><a href={reviews.url}>{reviews.rating} · Tripadvisor</a> · <time datetime="2026-12-04">{ratingDate}</time></p>}
+          <p class="text-sm mb-3"><a href="#visit-hours">{labels.hours}</a> · {visit.hours}</p>
           <a href={directions} class="underline" style="color: var(--accent);">{directionsLabel}</a>
         </div>
         <figure>
@@ -58,34 +66,60 @@ const entity = {
         </figure>
       </header>
 
+      <section aria-labelledby="nearby-intro">
+        <h2 id="nearby-intro" class="font-display text-2xl font-semibold mb-3">{labels.intro}</h2>
+        <p>{visit.advice}</p>
+        <div class="grid gap-5 sm:grid-cols-2 mt-5">
+          <div><h3 class="font-semibold mb-1">{labels.tips}</h3><p>{copy.route[0]}</p></div>
+          <div><h3 class="font-semibold mb-1">{labels.highlights}</h3><p>{copy.tagline}</p></div>
+        </div>
+      </section>
+
       <section id="about-management" class="rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
         <h2 class="font-display text-2xl font-semibold mb-2">{lang === 'zh' ? `关于${copy.name}` : lang === 'en' ? `About ${copy.name}` : `Acerca de ${copy.name}`}</h2>
         <p>{copy.management}</p>
-        <p class="mt-3">{copy.history}</p>
       </section>
 
       <section>
         <h2 class="font-display text-2xl font-semibold mb-3">{copy.facts}</h2>
         <dl class="grid gap-4 sm:grid-cols-2">
+          <div><dt class="font-semibold">{labels.type}</dt><dd>{visit.kind}</dd></div>
+          <div><dt class="font-semibold">{labels.locality}</dt><dd>{place.area ? `${place.area}, ${city}` : city}</dd></div>
           <div><dt class="font-semibold">{copy.addressLabel}</dt><dd>{address}</dd></div>
-          <div><dt class="font-semibold">{copy.accessLabel}</dt><dd>{copy.access}</dd></div>
+          <div><dt class="font-semibold">{copy.accessLabel}</dt><dd><a class="underline" href="#visit-hours">{labels.hours}</a></dd></div>
         </dl>
       </section>
 
-      {[
-        [copy.transportTitle, copy.transport],
-      ].map(([title, content]) => (
-        <section>
-          <h2 class="font-display text-2xl font-semibold mb-3">{title}</h2>
-          <p>{content}</p>
-        </section>
-      ))}
+      <section id="visit-hours">
+        <h2 class="font-display text-2xl font-semibold mb-3">{labels.hours}</h2>
+        <p>{visit.hours}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{labels.price}</h2>
+        <p>{visit.cost}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.transportTitle}</h2>
+        <p>{copy.transport}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.historyTitle}</h2>
+        <p>{copy.history}</p>
+      </section>
 
       <section>
         <h2 class="font-display text-2xl font-semibold mb-3">{copy.routeTitle}</h2>
         <ol class="list-decimal ps-6 space-y-2">
           {copy.route.map((step) => <li>{step}</li>)}
         </ol>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{labels.rules}</h2>
+        <p>{copy.access}</p>
       </section>
 
       <section>
@@ -104,6 +138,11 @@ const entity = {
       </section>
 
       <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{labels.stay}</h2>
+        <p>{visit.stay}</p>
+      </section>
+
+      <section>
         <h2 class="font-display text-2xl font-semibold mb-3">{copy.reviewsTitle}</h2>
         {reviews && <a href={reviews.url} class="underline" style="color: var(--accent);">{copy.reviewsLink}</a>}
         <p class="mt-2"><a href={map} class="underline" style="color: var(--accent);">{copy.map}</a></p>
@@ -112,7 +151,7 @@ const entity = {
       <section>
         <h2 class="font-display text-2xl font-semibold mb-3">{copy.faqTitle}</h2>
         <div class="space-y-2">
-          {copy.faq.map(([question, answer]) => (
+          {[...copy.faq, [labels.tickets, visit.cost], [labels.where, visit.stay]].map(([question, answer]) => (
             <details class="rounded-xl border p-4" style="border-color: var(--border-color);">
               <summary class="font-semibold cursor-pointer">{question}</summary>
               <p class="mt-2">{answer}</p>
@@ -125,6 +164,7 @@ const entity = {
         <h2 class="font-display text-2xl font-semibold mb-3">{copy.sources}</h2>
         <ul class="space-y-2 underline" style="color: var(--accent);">
           {place.sources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
+          {visit.source && !place.sources.some(([, url]) => url === visit.source?.[1]) && <li><a href={visit.source[1]}>{visit.source[0]}</a></li>}
         </ul>
       </section>
       <section aria-labelledby="nearby-directions">
