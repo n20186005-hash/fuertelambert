@@ -552,7 +552,7 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
     "city": "Coquimbo",
     "area": "",
     "photo": {
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Playa_La_Herradura%2C_Coquimbo%2C_Regi%C3%B3n_de_Coquimbo.jpg/604px-Playa_La_Herradura%2C_Coquimbo%2C_Regi%C3%B3n_de_Coquimbo.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Playa_La_Herradura%2C_Coquimbo%2C_Regi%C3%B3n_de_Coquimbo.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Playa_La_Herradura,_Coquimbo,_Regi%C3%B3n_de_Coquimbo.jpg",
       "credit": "Sergio A. Molina Brito · Wikimedia Commons",
       "width": 604,
@@ -1368,7 +1368,7 @@ export const regionalStops: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
     "city": "La Serena",
     "area": "",
     "photo": {
-      "url": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Jardin_Japones%2C_La_Serena.jpg/556px-Jardin_Japones%2C_La_Serena.jpg",
+      "url": "https://upload.wikimedia.org/wikipedia/commons/c/cb/Jardin_Japones%2C_La_Serena.jpg",
       "page": "https://commons.wikimedia.org/wiki/File:Jardin_Japones,_La_Serena.jpg",
       "credit": "NATALY BERNAL REQUENA · Wikimedia Commons",
       "width": 556,
