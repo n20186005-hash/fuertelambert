@@ -1,5 +1,5 @@
 ---
-import { cemeteryPath, cemeteryCopy } from '../../i18n/cemetery';
+import { nearbyHeading, nearbyStops } from '../../i18n/nearby';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Hero from '../../components/Hero.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
@@ -25,8 +25,8 @@ export function getStaticPaths() {
 }
 
 const { lang, messages } = getI18n(Astro.url);
-const nearby = lang === 'es' || lang === 'en' || lang === 'zh' ? cemeteryCopy[lang] : undefined;
-const nearbyHeading = lang === 'zh' ? '周边游览' : lang === 'en' ? 'Nearby attractions' : 'Qué visitar cerca';
+const nearby = lang === 'es' || lang === 'en' || lang === 'zh' ? nearbyStops(lang) : undefined;
+const nearbyTitle = lang === 'es' || lang === 'en' || lang === 'zh' ? nearbyHeading(lang) : undefined;
 ---
 
 <BaseLayout
@@ -52,11 +52,17 @@ const nearbyHeading = lang === 'zh' ? '周边游览' : lang === 'en' ? 'Nearby a
   {nearby && (
     <section id="nearby" class="section-padding" style="background: var(--bg-secondary);">
       <div class="max-w-4xl mx-auto px-4">
-        <h2 class="font-display text-3xl font-semibold mb-5">{nearbyHeading}</h2>
-        <a href={`/${lang}/${cemeteryPath}`} class="block rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
-          <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--accent);">{nearby.name}</h3>
-          <p>{nearby.tagline}</p>
-        </a>
+        <h2 class="font-display text-3xl font-semibold mb-5">{nearbyTitle}</h2>
+        <ul class="grid gap-4 sm:grid-cols-2">
+          {nearby.map((stop) => (
+            <li>
+              <a href={`/${lang}/cerca/${stop.slug}`} class="block h-full rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
+                <h3 class="font-display text-xl font-semibold mb-2" style="color: var(--accent);">{stop.name}</h3>
+                <p>{stop.tagline}</p>
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
     </section>
   )}
