@@ -11,6 +11,8 @@ export interface NearbyPlace {
   slug: string;
   name: string;
   street: string;
+  mapQuery?: string;
+  extraPhotos?: NearbyPlace['photo'][];
   city?: string;
   area: string;
   photo: { url: string; page: string; credit: string; license?: string; licenseUrl?: string; width?: number; height?: number };
@@ -21,6 +23,7 @@ export interface NearbyPlace {
 export const churchToCross: Array<NearbyPlace & { copy: Record<NearbyLanguage, LocalizedPlaceCopy> }> = [
   {
     "slug": "iglesia-de-guayacan",
+    "mapQuery": "Iglesia de Guayacán, Los Rieles y Urmeneta, Coquimbo, Chile",
     "name": "Iglesia de Guayacán",
     "street": "Urmeneta esq. Los Rieles",
     "area": "Guayacán",
@@ -167,6 +170,8 @@ export const churchToCross: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
   },
   {
     "slug": "centro-cultural-palace",
+    "mapQuery": "Centro Cultural Palace, José Santiago Aldunate 599, Coquimbo, Chile",
+    "extraPhotos": [{"url":"https://delfaroalpuerto.cl/wp-content/uploads/2021/11/242548903_6786560674717356_6476434018377010667_n.jpg?w=1024","page":"https://delfaroalpuerto.cl/2021/11/22/centro-cultural-palace/","credit":"Centro Cultural Palace · Del Faro al Puerto"}],
     "name": "Centro Cultural Palace",
     "street": "José Santiago Aldunate 599",
     "area": "Barrio Inglés",
@@ -309,6 +314,7 @@ export const churchToCross: Array<NearbyPlace & { copy: Record<NearbyLanguage, L
   },
   {
     "slug": "cruz-del-tercer-milenio",
+    "mapQuery": "Cruz del Tercer Milenio, Juan Pablo II, Coquimbo, Chile",
     "name": "Cruz del Tercer Milenio",
     "street": "SS Juan Pablo II s/n",
     "area": "Parte Alta",

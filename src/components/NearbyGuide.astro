@@ -12,8 +12,10 @@ const { lang, copy, place } = Astro.props;
 const { photo, reviews, street, city = 'Coquimbo' } = place;
 const path = `cerca/${place.slug}`;
 const address = [street, place.area, city, 'Chile'].filter(Boolean).join(', ');
-const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(`${place.name}, ${address}`);
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.mapQuery ?? `${place.name}, ${address}`);
 const nearbyLabel = nearbyHeading(lang);
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.mapQuery ?? `${place.name}, ${address}`)}`;
+const directionsLabel = lang === 'zh' ? `导航去${copy.name}` : lang === 'en' ? `Directions to ${copy.name}` : `Cómo llegar a ${copy.name}`;
 const stops = nearbyStops(lang).filter((stop) => stop.city === city);
 const stopIndex = stops.findIndex((stop) => stop.slug === place.slug);
 const related = [...stops.slice(Math.max(0, stopIndex - 1), stopIndex), ...stops.slice(stopIndex + 1), ...stops.slice(0, Math.max(0, stopIndex - 1))].slice(0, 3);
@@ -24,7 +26,7 @@ const entity = {
   '@id': `https://fuertelambert.com/${lang}/${path}#place`,
   name: copy.name,
   description: copy.description,
-  image: photo.url,
+  image: [photo.url, ...(place.extraPhotos ?? []).map(({ url }) => url)],
   hasMap: map,
   address: {
     '@type': 'PostalAddress',
@@ -45,7 +47,7 @@ const entity = {
           <h1 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">{copy.name}</h1>
           <p class="text-lg mb-4">{copy.tagline}</p>
           {reviews && <p class="font-semibold mb-3"><a href={reviews.url}>{reviews.rating} · Tripadvisor</a> · <time datetime="2026-12-04">{ratingDate}</time></p>}
-          <a href={map} class="underline" style="color: var(--accent);">{copy.map}</a>
+          <a href={directions} class="underline" style="color: var(--accent);">{directionsLabel}</a>
         </div>
         <figure>
           <img class="w-full max-h-96 object-contain rounded-2xl" src={photo.url} alt={copy.name} width={photo.width} height={photo.height} decoding="async" />
@@ -56,9 +58,10 @@ const entity = {
         </figure>
       </header>
 
-      <section class="rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
-        <h2 class="font-display text-2xl font-semibold mb-2">{copy.managementTitle}</h2>
+      <section id="about-management" class="rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
+        <h2 class="font-display text-2xl font-semibold mb-2">{lang === 'zh' ? `关于${copy.name}` : lang === 'en' ? `About ${copy.name}` : `Acerca de ${copy.name}`}</h2>
         <p>{copy.management}</p>
+        <p class="mt-3">{copy.history}</p>
       </section>
 
       <section>
@@ -71,7 +74,6 @@ const entity = {
 
       {[
         [copy.transportTitle, copy.transport],
-        [copy.historyTitle, copy.history],
       ].map(([title, content]) => (
         <section>
           <h2 class="font-display text-2xl font-semibold mb-3">{title}</h2>
@@ -89,6 +91,16 @@ const entity = {
       <section>
         <h2 class="font-display text-2xl font-semibold mb-3">{copy.photoTitle}</h2>
         <p>{copy.photo}</p>
+        {place.extraPhotos?.length ? (
+          <div class="grid gap-4 sm:grid-cols-2 mt-4">
+            {place.extraPhotos.map((picture) => (
+              <figure>
+                <img class="w-full rounded-2xl" src={picture.url} alt={copy.name} width={picture.width} height={picture.height} loading="lazy" decoding="async" />
+                <figcaption class="text-sm mt-2"><a href={picture.page}>{picture.credit}</a></figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
       </section>
 
       <section>
@@ -115,6 +127,15 @@ const entity = {
           {place.sources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
         </ul>
       </section>
+      <section aria-labelledby="nearby-directions">
+        <h2 id="nearby-directions" class="font-display text-2xl font-semibold mb-3">{directionsLabel}</h2>
+        <p class="mb-2">{address}</p>
+        <p class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href={directions} class="underline" style="color: var(--accent);">{directionsLabel}</a>
+          <a href={map} class="underline" style="color: var(--accent);">{copy.map}</a>
+        </p>
+      </section>
+
       <nav aria-label={nearbyLabel}>
         <h2 class="font-display text-2xl font-semibold mb-3">{nearbyLabel}</h2>
         <ul class="grid gap-3 sm:grid-cols-3">
