@@ -1,0 +1,15 @@
+---
+import NearbyGuide from '../../../components/NearbyGuide.astro';
+import { cemeteryCopy } from '../../../i18n/cemetery';
+import { nearbyGuides, nearbyLanguages } from '../../../i18n/nearby';
+
+export function getStaticPaths() {
+  return nearbyLanguages.flatMap((lang) => nearbyGuides.map(({ copy, ...place }) => ({
+    params: { lang, slug: place.slug },
+    props: { lang, place, copy: { ...cemeteryCopy[lang], ...copy[lang] } },
+  })));
+}
+
+const { lang, place, copy } = Astro.props;
+---
+<NearbyGuide lang={lang} copy={copy} place={place} />

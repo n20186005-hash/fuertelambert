@@ -1,0 +1,190 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { visitorInformation } from '../i18n/nearby-visit';
+import { nearbyHeading, nearbyLanguages, nearbyStops, type NearbyCopy, type NearbyLanguage, type NearbyPlace } from '../i18n/nearby';
+
+interface Props {
+  lang: NearbyLanguage;
+  copy: NearbyCopy;
+  place: NearbyPlace;
+}
+
+const { lang, copy, place } = Astro.props;
+const { photo, reviews, street, city = 'Coquimbo' } = place;
+const visit = visitorInformation(place.slug, lang);
+const labels = {
+  es: { intro: 'Explora el lugar', tips: 'Consejos de visita', highlights: 'En qué fijarte', type: 'Tipo de atractivo', locality: 'Localidad', hours: 'Horario', price: 'Entrada y tarifas', rules: 'Antes de entrar', stay: 'Dónde alojarse', where: '¿Desde dónde conviene planificar el recorrido?', tickets: '¿Cómo organizo el presupuesto de la visita?' },
+  en: { intro: 'Explore the site', tips: 'Visit tips', highlights: 'What to look for', type: 'Attraction type', locality: 'Locality', hours: 'Opening hours', price: 'Admission and fees', rules: 'Before you enter', stay: 'Where to stay', where: 'Where should I base myself for this visit?', tickets: 'How should I budget for the visit?' },
+  zh: { intro: '探索景点', tips: '游览建议', highlights: '现场看点', type: '景点类型', locality: '所在地', hours: '开放时间', price: '门票与费用', rules: '游览须知', stay: '住宿建议', where: '住在哪里方便安排这次游览？', tickets: '这站的参观费用怎么安排？' },
+}[lang];
+const path = `cerca/${place.slug}`;
+const address = [street, place.area, city, 'Chile'].filter(Boolean).join(', ');
+const map = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(place.mapQuery ?? `${place.name}, ${address}`);
+const nearbyLabel = nearbyHeading(lang);
+const directions = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(place.mapQuery ?? `${place.name}, ${address}`)}`;
+const directionsLabel = lang === 'zh' ? `导航去${copy.name}` : lang === 'en' ? `Directions to ${copy.name}` : `Cómo llegar a ${copy.name}`;
+const stops = nearbyStops(lang).filter((stop) => stop.city === city);
+const stopIndex = stops.findIndex((stop) => stop.slug === place.slug);
+const related = [...stops.slice(Math.max(0, stopIndex - 1), stopIndex), ...stops.slice(stopIndex + 1), ...stops.slice(0, Math.max(0, stopIndex - 1))].slice(0, 3);
+const ratingDate = new Intl.DateTimeFormat(lang === 'zh' ? 'zh-CN' : lang === 'es' ? 'es-CL' : 'en', { dateStyle: 'medium', timeZone: 'UTC' }).format(new Date('2026-12-04T00:00:00Z'));
+const entity = {
+  '@context': 'https://schema.org',
+  '@type': 'TouristAttraction',
+  '@id': `https://fuertelambert.com/${lang}/${path}#place`,
+  name: copy.name,
+  description: copy.description,
+  image: [photo.url, ...(place.extraPhotos ?? []).map(({ url }) => url)],
+  hasMap: map,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: street,
+    addressLocality: city,
+    addressRegion: 'Región de Coquimbo',
+    addressCountry: 'CL',
+  },
+};
+---
+
+<BaseLayout title={copy.name} description={copy.description} path={path} routeLanguages={nearbyLanguages} place={{ name: copy.name, image: photo.url }}>
+  <article class="section-padding">
+    <div class="max-w-4xl mx-auto px-4 space-y-10">
+      <header class="grid gap-6 sm:grid-cols-2 sm:items-center">
+        <div>
+          <a href={`/${lang}#nearby`} style="color: var(--accent);">{nearbyLabel}</a>
+          <h1 class="font-display text-4xl sm:text-5xl font-bold mt-3 mb-4">{copy.name}</h1>
+          <p class="text-lg mb-4">{copy.tagline}</p>
+          {reviews && <p class="font-semibold mb-3"><a href={reviews.url}>{reviews.rating} · Tripadvisor</a> · <time datetime="2026-12-04">{ratingDate}</time></p>}
+          <p class="text-sm mb-3"><a href="#visit-hours">{labels.hours}</a> · {visit.hours}</p>
+          <a href={directions} class="underline" style="color: var(--accent);">{directionsLabel}</a>
+        </div>
+        <figure>
+          <img class="w-full max-h-96 object-contain rounded-2xl" src={photo.url} alt={copy.name} width={photo.width} height={photo.height} decoding="async" />
+          <figcaption class="text-sm mt-2">
+            <a href={photo.page}>{photo.credit}</a>
+            {photo.license && photo.licenseUrl && <> · <a href={photo.licenseUrl}>{photo.license}</a></>}
+          </figcaption>
+        </figure>
+      </header>
+
+      <section aria-labelledby="nearby-intro">
+        <h2 id="nearby-intro" class="font-display text-2xl font-semibold mb-3">{labels.intro}</h2>
+        <p>{visit.advice}</p>
+        <div class="grid gap-5 sm:grid-cols-2 mt-5">
+          <div><h3 class="font-semibold mb-1">{labels.tips}</h3><p>{copy.route[0]}</p></div>
+          <div><h3 class="font-semibold mb-1">{labels.highlights}</h3><p>{copy.tagline}</p></div>
+        </div>
+      </section>
+
+      <section id="about-management" class="rounded-2xl border p-6" style="background: var(--card-bg); border-color: var(--border-color);">
+        <h2 class="font-display text-2xl font-semibold mb-2">{lang === 'zh' ? `关于${copy.name}` : lang === 'en' ? `About ${copy.name}` : `Acerca de ${copy.name}`}</h2>
+        <p>{copy.management}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.facts}</h2>
+        <dl class="grid gap-4 sm:grid-cols-2">
+          <div><dt class="font-semibold">{labels.type}</dt><dd>{visit.kind}</dd></div>
+          <div><dt class="font-semibold">{labels.locality}</dt><dd>{place.area ? `${place.area}, ${city}` : city}</dd></div>
+          <div><dt class="font-semibold">{copy.addressLabel}</dt><dd>{address}</dd></div>
+          <div><dt class="font-semibold">{copy.accessLabel}</dt><dd><a class="underline" href="#visit-hours">{labels.hours}</a></dd></div>
+        </dl>
+      </section>
+
+      <section id="visit-hours">
+        <h2 class="font-display text-2xl font-semibold mb-3">{labels.hours}</h2>
+        <p>{visit.hours}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{labels.price}</h2>
+        <p>{visit.cost}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.transportTitle}</h2>
+        <p>{copy.transport}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.historyTitle}</h2>
+        <p>{copy.history}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.routeTitle}</h2>
+        <ol class="list-decimal ps-6 space-y-2">
+          {copy.route.map((step) => <li>{step}</li>)}
+        </ol>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{labels.rules}</h2>
+        <p>{copy.access}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.photoTitle}</h2>
+        <p>{copy.photo}</p>
+        {place.extraPhotos?.length ? (
+          <div class="grid gap-4 sm:grid-cols-2 mt-4">
+            {place.extraPhotos.map((picture) => (
+              <figure>
+                <img class="w-full rounded-2xl" src={picture.url} alt={copy.name} width={picture.width} height={picture.height} loading="lazy" decoding="async" />
+                <figcaption class="text-sm mt-2"><a href={picture.page}>{picture.credit}</a></figcaption>
+              </figure>
+            ))}
+          </div>
+        ) : null}
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{labels.stay}</h2>
+        <p>{visit.stay}</p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.reviewsTitle}</h2>
+        {reviews && <a href={reviews.url} class="underline" style="color: var(--accent);">{copy.reviewsLink}</a>}
+        <p class="mt-2"><a href={map} class="underline" style="color: var(--accent);">{copy.map}</a></p>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.faqTitle}</h2>
+        <div class="space-y-2">
+          {[...copy.faq, [labels.tickets, visit.cost], [labels.where, visit.stay]].map(([question, answer]) => (
+            <details class="rounded-xl border p-4" style="border-color: var(--border-color);">
+              <summary class="font-semibold cursor-pointer">{question}</summary>
+              <p class="mt-2">{answer}</p>
+            </details>
+          ))}
+        </div>
+      </section>
+
+      <section>
+        <h2 class="font-display text-2xl font-semibold mb-3">{copy.sources}</h2>
+        <ul class="space-y-2 underline" style="color: var(--accent);">
+          {place.sources.map(([label, url]) => <li><a href={url}>{label}</a></li>)}
+          {visit.source && !place.sources.some(([, url]) => url === visit.source?.[1]) && <li><a href={visit.source[1]}>{visit.source[0]}</a></li>}
+        </ul>
+      </section>
+      <section aria-labelledby="nearby-directions">
+        <h2 id="nearby-directions" class="font-display text-2xl font-semibold mb-3">{directionsLabel}</h2>
+        <p class="mb-2">{address}</p>
+        <p class="flex flex-wrap gap-x-5 gap-y-2">
+          <a href={directions} class="underline" style="color: var(--accent);">{directionsLabel}</a>
+          <a href={map} class="underline" style="color: var(--accent);">{copy.map}</a>
+        </p>
+      </section>
+
+      <nav aria-label={nearbyLabel}>
+        <h2 class="font-display text-2xl font-semibold mb-3">{nearbyLabel}</h2>
+        <ul class="grid gap-3 sm:grid-cols-3">
+          {related.map((stop) => (
+            <li><a href={`/${lang}/cerca/${stop.slug}`} class="block rounded-xl border p-4" style="border-color: var(--border-color); color: var(--accent);">{stop.name}</a></li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </article>
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(entity)}></script>
+</BaseLayout>
