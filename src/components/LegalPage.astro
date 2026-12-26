@@ -23,9 +23,9 @@ const descByKind: Record<Kind, Record<string, string>> = {
     arn: 'fuertelambert.com privacidad: küme mongen nütram.',
   },
   terms: {
-    es: 'Términos del servicio de fuertelambert.com, un proyecto independiente sin fines de lucro.',
-    en: 'Terms of Service of fuertelambert.com, an independent non-profit project.',
-    zh: 'fuertelambert.com 服务条款：独立的非营利项目。',
+    es: 'Términos del servicio de fuertelambert.com, un proyecto independiente de información para visitantes.',
+    en: 'Terms of Service of fuertelambert.com, an independent visitor guide.',
+    zh: 'fuertelambert.com 服务条款：独立游客指南。',
     arn: 'fuertelambert.com dungu reko: küme mongen.',
   },
   cookieSettings: {
@@ -37,6 +37,13 @@ const descByKind: Record<Kind, Record<string, string>> = {
 };
 const description = (descByKind[kind] ?? descByKind.privacy)[lang] ?? descByKind[kind].es;
 
+const weatherNotice = {
+  es: 'Los enlaces de tiempo y condiciones marítimas abren los sitios de la Dirección de Meteorología de Chile y de la Armada de Chile cuando se seleccionan.',
+  en: 'Weather and maritime links open the Chile Meteorological Directorate and Chilean Navy websites when selected.',
+  zh: '点击天气和海况链接时，会前往智利气象局或智利海军的网站。',
+  arn: 'Los enlaces de tiempo y mar abren los sitios de Meteorología de Chile y la Armada de Chile al seleccionarlos.',
+}[lang];
+ 
 const homeLabel = lang === 'es' ? 'Inicio' : lang === 'en' ? 'Home' : lang === 'zh' ? '首页' : 'Inicio';
 ---
 
@@ -49,6 +56,7 @@ const homeLabel = lang === 'es' ? 'Inicio' : lang === 'en' ? 'Home' : lang === '
 
       {kind !== 'cookieSettings' ? (
         <div class="space-y-6">
+          {kind === "privacy" && <p lang={lang === "arn" ? "es" : undefined}>{weatherNotice}</p>}
           {data.sections.map((s) => (
             <section>
               <h2 class="font-display text-xl font-semibold mb-2" style="color: var(--text-primary);">{s.heading}</h2>

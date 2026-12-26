@@ -121,7 +121,7 @@ const es: Content = {
     subtitle:
       'Lo que conviene saber antes de subir: servicios, equipamiento urbano, accesos y recomendaciones neutrales.',
     neutral:
-      'Este es un sitio independiente y sin fines de lucro. Enumeramos únicamente tipos de servicios y equipamiento urbano para orientar tu visita; no recomendamos, promocionamos ni tenemos vínculo comercial con ningún negocio concreto.',
+      'Este es un sitio independiente. Enumeramos únicamente tipos de servicios y equipamiento urbano para orientar tu visita; no recomendamos, promocionamos ni tenemos vínculo comercial con ningún negocio concreto.',
     facilities: [
       {
         icon: '🚻',
@@ -343,7 +343,7 @@ const en: Content = {
     subtitle:
       'What is useful to know before you go up: services, urban amenities, access and neutral recommendations.',
     neutral:
-      'This is an independent, non-profit website. We only list categories of services and urban amenities to help you orient yourself; we do not recommend, promote or have any commercial relationship with any specific business.',
+      'This is an independent website. We only list categories of services and urban amenities to help you orient yourself; we do not recommend, promote or have any commercial relationship with any specific business.',
     facilities: [
       {
         icon: '🚻',
@@ -563,7 +563,7 @@ const zh: Content = {
     title: '访客服务与实用信息',
     subtitle: '上山前值得了解的事：服务、城市配套设施、交通与中立建议。',
     neutral:
-      '本站为独立的非营利网站。我们只罗列服务与城市设施的类型，供你判断行程；不推荐、不推广任何具体商户，也与其不存在任何商业关系。',
+      '本站为独立网站。我们只罗列服务与城市设施的类型，供你判断行程；不推荐、不推广任何具体商户，也与其不存在任何商业关系。',
     facilities: [
       {
         icon: '🚻',
